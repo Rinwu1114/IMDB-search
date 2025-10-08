@@ -1,0 +1,114 @@
+.title{
+    padding-top: 140px;
+    display: flex;
+    justify-content: center;
+}
+
+.movie__container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.movie__card{
+    width: calc(100%/4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.movie__poster{
+    width: 200px;
+    height: 300px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.movie__poster:hover{
+    transform: scale(1.05);
+}
+
+.movie__info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 10px;
+}
+
+.movie__none{
+    padding-top: 150px;
+    display: flex;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.movie__container--loading{
+    padding-top: 200px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.movie__loading{
+    width: calc(100%/4);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.movie__poster--loading{
+    width: 200px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    margin-left: 25px;
+    background: linear-gradient(90deg, #ccc 25%, #eee 50%, #ccc 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1s infinite;
+}
+
+.movie__info--loading{
+    padding-bottom: 30px;
+    margin-left: 25px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.info__list--details--loading{
+    width: 185px;
+    height: 20px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #ccc 25%, #eee 50%, #ccc 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+
+@media (max-width: 1200px) {
+    .movie__card{
+        width: calc(100%/4);
+    }
+    .movie__loading{
+        width: calc(100%/3);
+    }
+    .movie__poster--loading{
+        width: 200px;
+    }
+}
