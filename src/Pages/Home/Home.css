@@ -1,0 +1,18 @@
+.home{
+    padding-top: 200px;
+    margin: 0 auto ;
+}
+
+.welcome{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    font-size: 24px;
+    height: 50vh;
+
+}
+
+.orange{
+    color: rgb(233, 152, 127);
+}

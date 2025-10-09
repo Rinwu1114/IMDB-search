@@ -44,11 +44,35 @@
     padding-top: 10px;
 }
 
+.movie__start{
+    padding-top: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.start__img{
+    margin-top: 40px;
+    width: 150px;
+    animation: rotate 4s linear infinite;
+}
+
 .movie__none{
     padding-top: 150px;
     display: flex;
     justify-content: center;
+    align-items: center;
     font-size: 24px;
+}
+
+.none__img{
+    width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
 }
 
 .movie__container--loading{
@@ -100,6 +124,10 @@
   100% { background-position: 200% 0; }
 }
 
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
 
 @media (max-width: 1200px) {
     .movie__card{

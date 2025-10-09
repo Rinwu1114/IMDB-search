@@ -2,8 +2,11 @@ import React, { use, useContext, useEffect, useState } from "react";
 import { SearchContext } from "../../Components/Navbar/SearchContext";
 import axios from "axios";
 import "./Movies.css";
+import RippedFilm from "../../assets/nicubunu-Film.svg";
+import StartSearch from "../../assets/film-start-circle.png";
 
 const Movies = () => {
+  const API_KEY = "5239bb21e1648f171bc7f2c321418da5";
   const { searchQuery } = useContext(SearchContext);
 
   const [filteredMovies, setFilteredMovies] = useState([]);
@@ -20,31 +23,30 @@ const Movies = () => {
       setLoading(true);
       try {
         const response = await axios.get(
-          `http://www.omdbapi.com/?apikey=eae28b65&s=${searchQuery}`
+          `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${searchQuery}`
         );
-        console.log(response.data);
-    setTimeout(() => {
-if (response.data.Response === "True") {
-          setFilteredMovies(response.data.Search);
+        console.log(response.data.results);
+
+        if (response.data.results && response.data.results.length > 0) {
+          setFilteredMovies(response.data.results);
         } else {
           setFilteredMovies([]);
         }
-        setLoading(false);
-    }, 115000);
-        
       } catch (error) {
         console.error("Error fetching movies:", error);
       } finally {
-        
+        setLoading(false);
       }
     };
     fetchMovies();
   }, [searchQuery]);
 
   if (!searchQuery) {
+    console.log(searchQuery);
     return (
       <div className="movie__start">
         <h1 className="start__heading">Search a movie to get started</h1>
+        <img src={StartSearch} alt="" className="start__img" />
       </div>
     );
   }
@@ -66,33 +68,37 @@ if (response.data.Response === "True") {
       </div>
     );
   }
-  if(!filteredMovies || filteredMovies.length === 0) {
-    return(
-        <div className="movie__none">
-            <div className="movie__none--loaded">
-                <h1 className="none__heading">
-                    No results found for "{searchQuery}"
-                </h1>
-
-            </div>
+  if (!filteredMovies || filteredMovies.length === 0) {
+    return (
+      <div className="movie__none">
+        <div className="movie__none--loaded">
+          <h1 className="none__heading">
+            No results found for "{searchQuery}"
+          </h1>
+          <img src={RippedFilm} alt="" className="none__img" />
         </div>
+      </div>
     );
-}
+  }
 
   return (
     <>
       <h1 className="title"> Search Results For: {searchQuery} </h1>
       <div className="movie__container">
-        {filteredMovies.slice(0, 6).map((movie, imdbID) => (
-          <div className="movie__card" key={imdbID}>
+        {filteredMovies.slice(0, 6).map((movie, id) => (
+          <div className="movie__card" key={id}>
             <img
-              src={movie.Poster}
-              alt={movie.Title}
+              src={
+                movie.poster_path
+                  ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+                  : "https://via.placeholder.com/500x750?text=No+Image"
+              }
+              alt={movie.title}
               className="movie__poster"
-            />
+               loading="lazy" />
             <div className="movie__info">
-              <h3>{movie.Title}</h3>
-              <p>{movie.Year}</p>
+              <h3>{movie.title}</h3>
+              <p>{movie.release_date}</p>
             </div>
           </div>
         ))}

@@ -4,6 +4,7 @@ import Navbar from './Components/Navbar/Navbar'
 import Home from './Pages/Home/Home'
 import { SearchProvider} from './Components/Navbar/SearchContext'
 import Movies from './Pages/Movies/Movies'
+import MovieDetails from './Pages/MovieDetails/MovieDetails'
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
       <Routes>
         <Route path='/' element= { <Home />} />
         <Route path='/movies' element= { <Movies/>} />
+        <Route path= '/moviedetails/:id' element= {<MovieDetails/>} />
       </Routes>
     </SearchProvider>
     </>
