@@ -4,17 +4,18 @@ import axios from "axios";
 import "./Movies.css";
 import RippedFilm from "../../assets/nicubunu-Film.svg";
 import StartSearch from "../../assets/film-start-circle.png";
+import { Link } from "react-router-dom";
 
 const Movies = () => {
   const API_KEY = "5239bb21e1648f171bc7f2c321418da5";
   const { searchQuery } = useContext(SearchContext);
 
-  const [filteredMovies, setFilteredMovies] = useState([]);
+  const [moviesResults, setMoviesResults] = useState([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!searchQuery) {
-      setFilteredMovies([]);
+      setMoviesResults([]);
       setLoading(false);
       return;
     }
@@ -28,9 +29,9 @@ const Movies = () => {
         console.log(response.data.results);
 
         if (response.data.results && response.data.results.length > 0) {
-          setFilteredMovies(response.data.results);
+          setMoviesResults(response.data.results);
         } else {
-          setFilteredMovies([]);
+          setMoviesResults([]);
         }
       } catch (error) {
         console.error("Error fetching movies:", error);
@@ -68,7 +69,7 @@ const Movies = () => {
       </div>
     );
   }
-  if (!filteredMovies || filteredMovies.length === 0) {
+  if (!moviesResults || moviesResults.length === 0) {
     return (
       <div className="movie__none">
         <div className="movie__none--loaded">
@@ -85,22 +86,27 @@ const Movies = () => {
     <>
       <h1 className="title"> Search Results For: {searchQuery} </h1>
       <div className="movie__container">
-        {filteredMovies.slice(0, 6).map((movie, id) => (
-          <div className="movie__card" key={id}>
+        {moviesResults.slice(0, 6).map((movie, id) => (
+            <Link
+                to={`/moviedetails/${movie.id}`}
+                    key={id}
+                    className="movie__card">
+                <div className="movie__card" key={id}>
             <img
               src={
-                movie.poster_path
+                  movie.poster_path
                   ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
                   : "https://via.placeholder.com/500x750?text=No+Image"
-              }
-              alt={movie.title}
-              className="movie__poster"
-               loading="lazy" />
+                }
+                alt={movie.title}
+                className="movie__poster"
+                loading="lazy" />
             <div className="movie__info">
               <h3>{movie.title}</h3>
               <p>{movie.release_date}</p>
             </div>
           </div>
+                </Link>
         ))}
       </div>
     </>

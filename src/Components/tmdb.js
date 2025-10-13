@@ -7,6 +7,7 @@ const tmdb = axios.create({
     headers: {
         Accept: "application/json",
         Authorization: "Bearer " + TMDB_Token,
+
     },
 });
 

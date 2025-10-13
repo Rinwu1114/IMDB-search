@@ -1,3 +1,27 @@
 .movie__details{
     padding-top: 150px;
+    display: flex;
+    justify-content: center;
+
+}
+.bold{
+    font-weight: 700;
+}
+
+.movie__poster--details{
+    width: 300px;
+    height: 450px;
+    margin-left: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.movie__details--list{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 400px;
+    margin-left: 50px;
+    gap: 20px;
 }

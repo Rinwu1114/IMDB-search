@@ -1,0 +1,247 @@
+
+
+.advancedsearch{
+    padding-top: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.advanced__search--form{
+    width: 70%;
+    background-color: #18181854;
+    padding: 30px 30px 45px 30px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 60px;
+}
+
+.filters{
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    height: 300px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    flex-direction: column;
+}
+
+.title__filters{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.main__title{
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.search__input{
+    width: 300px;
+    height: 30px;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+.genre__filters{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    
+}
+
+.genre__title{
+    font-size: 20px;
+    font-weight: 700;
+}
+
+select{
+    width: 150px;
+    height: 30px;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+    font-size: 16px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    text-align: center;
+    scrollbar-width: none;
+}
+
+.genre__options select option{
+    font-size: 16px;
+    background-color: white;
+    color: white;
+}
+
+.search__filters{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 70%;
+    gap: 20px;
+    appearance: none;
+    padding-bottom: 10px;
+}
+
+.search__filters input{
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.submit{
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    width: 200px;
+    padding: 6px 0 6px 0;
+    outline: none;
+    border: none;
+    border-radius: 50px;
+    transition: all 15ms ease;
+}
+
+.submit:hover{
+    background-color: rgb(233, 152, 127);
+    color: #5a2c00;
+}
+
+.search__results{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.movie__poster--result{
+    width: 150px;
+    height: 200px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 35ms ease;
+    cursor: pointer;
+}
+
+.movie__poster--result:hover{
+    scale: 1.05;
+}
+
+.result{
+    width: calc(100%/6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-bottom: 16px;
+    cursor: default;
+}
+
+.results__link{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    color: white;
+    text-decoration: none;
+    width: 100%;
+    cursor: default;
+}
+
+.result__details{
+    padding-top: 6px;
+}
+
+@media (max-width: 1200px){
+    .advanced__search--title{
+        margin-bottom: 20px;
+        font-size: 30px;
+    }
+    .advanced__search--form{
+        height: 500px;
+    }
+    .search__form{
+        padding-top: 25px;
+    }
+    .filters{
+        font-size: 16px;
+        padding-top: 40px;
+    }
+    .title__filters{
+        padding-top: 20px;
+    }
+    .result{
+        width: calc(100%/4);
+    }
+    .result__details{
+        padding-bottom: 8px;
+    }
+}
+
+@media (max-width: 800px){
+    .search__filters{
+        width: 100%;
+        margin: 20px ;
+        flex-wrap: wrap ;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 500px){
+    .advanced__search--title{
+        font-size: 20px;
+    }
+    .advanced__search--form{
+        height: 850px;
+    }
+    .search__form{
+        padding: 200px;
+    }
+    .search__input{
+        width: 100px;
+    }
+    .search__filters{
+        font-size: 12px;
+        justify-content: center;
+        width: 40%;
+    }
+    .result{
+        width: calc(100%/2);
+    }
+    .movie__poster--result{
+        width: 100px;
+        height: 150px;
+    }
+    .result__details{
+        font-size: 12px;
+    }
+}

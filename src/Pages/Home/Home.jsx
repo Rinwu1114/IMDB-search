@@ -7,7 +7,7 @@ const Home = () => {
     <div className='home'>
         <div className="welcome">
         <h1>Welcome to <span className="orange">Movies!</span></h1>
-        <h2>Millions of <span className="orange">movies</span> and <span className="orange">TV shows</span> to discover, all in one convenient spot.</h2>
+        <h2>Millions of <span className="orange">movies</span> to discover, all in one convenient spot.</h2>
         </div>
       <div className="movie__rows">
         <MovieRows title={"Popular Movies"} category={"popular"}/>

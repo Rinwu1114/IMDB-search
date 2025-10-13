@@ -5,6 +5,8 @@ import Home from './Pages/Home/Home'
 import { SearchProvider} from './Components/Navbar/SearchContext'
 import Movies from './Pages/Movies/Movies'
 import MovieDetails from './Pages/MovieDetails/MovieDetails'
+import AdvancedSearch from './Pages/AdvancedSearch/AdvancedSearch'
+import Footer from './Components/Footer/Footer'
 
 
 function App() {
@@ -17,7 +19,9 @@ function App() {
         <Route path='/' element= { <Home />} />
         <Route path='/movies' element= { <Movies/>} />
         <Route path= '/moviedetails/:id' element= {<MovieDetails/>} />
+        <Route path= '/advanced_search' element= {<AdvancedSearch/>} />
       </Routes>
+      <Footer />
     </SearchProvider>
     </>
   )

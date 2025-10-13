@@ -4,6 +4,8 @@ import "./Navbar.css";
 import axios from "axios";
 import SearchIcon from "./SearchIcon";
 import { SearchContext } from "./SearchContext";
+import logo from "../../assets/nicubunu-Film.svg"
+import Home from "../../Pages/Home/Home";
 
 const Navbar = () => {
   const [showSearchInput, setShowSearchInput] = useState(false);
@@ -50,7 +52,11 @@ const Navbar = () => {
     <nav>
       <div className="nav__container">
         <div className="nav__container--left">
-          <div className="logo">enter logo here as img tag</div>
+          <div className="logo">
+            <Link to={"/"} className="logo__link">
+            <img src={logo}/>
+            </Link>
+          </div>
           <div
             className={`search__icon ${
               showSearchInput

@@ -9,10 +9,27 @@
     text-align: center;
     align-items: center;
     font-size: 24px;
-    height: 50vh;
-
+    height: 275px;
 }
 
 .orange{
     color: rgb(233, 152, 127);
+}
+
+
+@media (max-width: 1200px){
+    .welcome{
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        width: 50%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 500px){
+    .welcome{
+        font-size: 20px;
+        padding-bottom: 90px;
+    }
 }
